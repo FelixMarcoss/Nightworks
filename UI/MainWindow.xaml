@@ -1,0 +1,293 @@
+<Window x:Class="ModMenuTool.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:local="clr-namespace:ModMenuTool.UI"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        Title="Nightworks" Width="1180" Height="820" MinWidth="900" MinHeight="620"
+        Icon="pack://application:,,,/Assets/logo.png"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition x:Name="LogRow" Height="228"/>
+        </Grid.RowDefinitions>
+
+        <ui:NavigationView x:Name="Nav" Grid.Row="0" PaneDisplayMode="Left" OpenPaneLength="170" IsSettingsVisible="False"
+                           IsBackButtonVisible="Collapsed" IsPaneToggleButtonVisible="False" SelectionChanged="Nav_SelectionChanged">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Content="Fluxo" Tag="flow" IsSelected="True"><ui:NavigationViewItem.Icon><ui:FontIcon Glyph="&#xE768;"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Dump" Tag="dump"><ui:NavigationViewItem.Icon><ui:FontIcon Glyph="&#xE71D;"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Explorar" Tag="explore"><ui:NavigationViewItem.Icon><ui:FontIcon Glyph="&#xE9D2;"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+                <ui:NavigationViewItem Content="Ambiente" Tag="env"><ui:NavigationViewItem.Icon><ui:FontIcon Glyph="&#xE9D9;"/></ui:NavigationViewItem.Icon></ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.PaneHeader>
+                <StackPanel Orientation="Horizontal" Margin="14,14,14,10">
+                    <Image Source="pack://application:,,,/Assets/logo.png" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Nightworks" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="Unity · IL2CPP · BNM" FontSize="11" Style="{StaticResource Muted}"/>
+                    </StackPanel>
+                </StackPanel>
+            </ui:NavigationView.PaneHeader>
+            <ui:NavigationView.PaneFooter>
+                <StackPanel Margin="14,0,14,12">
+                    <ComboBox x:Name="CbLang" HorizontalAlignment="Stretch" Margin="0,0,0,10" ui:ControlHelper.Header="Idioma / Language" SelectionChanged="CbLang_SelectionChanged">
+                        <ComboBoxItem Content="Português" Tag="pt"/>
+                        <ComboBoxItem Content="English" Tag="en"/>
+                    </ComboBox>
+                    <ui:ToggleSwitch x:Name="TgDark" Header="Modo escuro" Toggled="TgDark_Toggled"/>
+                    <ToggleButton x:Name="TgLog" Content="Mostrar log" IsChecked="True" Margin="0,8,0,0" HorizontalAlignment="Stretch" Click="TgLog_Click"/>
+                </StackPanel>
+            </ui:NavigationView.PaneFooter>
+
+            <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <Border x:Name="BarMods" Grid.Row="0" Style="{StaticResource Card}" Margin="28,12,28,0" Padding="14,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Seus mods" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                        <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                            <Button x:Name="BtnEditMods" Content="Editar mods (Mods.h)" Margin="0,2,8,2" Click="BtnEditMods_Click"
+                                    ToolTip="Abre o Mods.h do projeto: os hooks em BNM"/>
+                            <Button x:Name="BtnEditUi" Content="Editar aparência do menu (MenuUI.h)" Margin="0,2,8,2" Click="BtnEditUi_Click"
+                                    ToolTip="Abre o MenuUI.h: título, botões e sliders do menu"/>
+                            <Button x:Name="BtnUpdate" Style="{StaticResource AccentButtonStyle}" Content="⚡ Atualizar mods" Margin="0,2,8,2" Click="BtnUpdate_Click"
+                                    ToolTip="Recompila só a .so e reinstala (segundos)"/>
+                            <Button x:Name="BtnLive" Content="Log ao vivo" Margin="0,2,8,2" Click="BtnLive_Click"/>
+                            <Button x:Name="BtnOpenProject" Content="Abrir pasta do projeto" Margin="0,2,8,2" Click="BtnOpenProject_Click"/>
+                            <Button x:Name="BtnRestore" Content="Restaurar Mods.h / MenuUI.h ao padrão" Margin="0,2,8,2" Click="BtnRestore_Click"
+                                    ToolTip="Volta os dois arquivos ao template atual (faz backup dos seus antes)"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <Grid Grid.Row="1">
+                <!-- =============================== FLUXO =============================== -->
+                <ScrollViewer x:Name="PageFlow" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="28,20,28,12" MaxWidth="1000" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Nightworks" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,16"
+                                   Text="ImGui + BNM + ShadowHook em jogos Unity IL2CPP. Escreva só os mods (Mods.h) e o menu (MenuUI.h)."/>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Border Style="{StaticResource StepBadge}"><TextBlock Style="{StaticResource StepNum}" Text="1"/></Border>
+                                    <TextBlock Style="{StaticResource CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="O jogo"/>
+                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TbInput" ui:ControlHelper.PlaceholderText="APK, XAPK/APKS/APKM ou pasta já descompilada" TextChanged="Inputs_Changed"/>
+                                    <Button x:Name="BtnPickApk" Grid.Column="1" Content="Escolher APK…" Margin="8,0,0,0" Click="BtnPickApk_Click"/>
+                                    <Button x:Name="BtnPickFolder" Grid.Column="2" Content="Escolher pasta…" Margin="8,0,0,0" Click="BtnPickFolder_Click"/>
+                                </Grid>
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBox x:Name="TbName" ui:ControlHelper.Header="Nome do jogo" TextChanged="Inputs_Changed"/>
+                                    <TextBox x:Name="TbBase" Grid.Column="1" Margin="10,0,0,0" ui:ControlHelper.Header="Pasta de trabalho" TextChanged="Inputs_Changed"/>
+                                    <Button x:Name="BtnPickBase" Grid.Column="2" Content="…" Margin="8,0,0,0" VerticalAlignment="Bottom" Click="BtnPickBase_Click"/>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button x:Name="BtnPrepare" Style="{StaticResource AccentButtonStyle}" Content="1. Preparar jogo" Click="BtnPrepare_Click"/>
+                                    <Button x:Name="BtnGameUpdate" Content="Jogo atualizou" Margin="8,0,0,0" Click="BtnGameUpdate_Click"
+                                            ToolTip="Troca os dados do jogo nesta mesma pasta pelo APK/XAPK novo, mantendo os seus mods, e gera o dump novo"/>
+                                    <Button x:Name="BtnOpenExisting" Content="Abrir projeto existente…" Margin="8,0,0,0" Click="BtnOpenExisting_Click"/>
+                                </StackPanel>
+                                <Grid x:Name="InfoGrid" Margin="0,12,0,0">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                    <TextBlock Style="{StaticResource Muted}" Text="Pacote"/><TextBlock x:Name="InfoPkg" Grid.Column="1" Text="-" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Row="1" Style="{StaticResource Muted}" Text="Versão Unity"/><TextBlock x:Name="InfoUnity" Grid.Row="1" Grid.Column="1" Text="-" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Row="2" Style="{StaticResource Muted}" Text="ABIs usadas"/><TextBlock x:Name="InfoAbis" Grid.Row="2" Grid.Column="1" Text="-" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Row="3" Style="{StaticResource Muted}" Text="global-metadata.dat"/><TextBlock x:Name="InfoMeta" Grid.Row="3" Grid.Column="1" Text="-" TextWrapping="Wrap"/>
+                                    <TextBlock Grid.Row="4" Style="{StaticResource Muted}" Text="Anti-tamper"/><TextBlock x:Name="InfoAnti" Grid.Row="4" Grid.Column="1" Text="-" TextWrapping="Wrap"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Border Style="{StaticResource StepBadge}"><TextBlock Style="{StaticResource StepNum}" Text="2"/></Border>
+                                    <TextBlock Style="{StaticResource CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center" Text="Instalar no aparelho (uma vez)"/>
+                                </StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <ComboBox x:Name="CbDevice" HorizontalAlignment="Stretch" ui:ControlHelper.Header="Aparelho" SelectionChanged="CbDevice_SelectionChanged"/>
+                                    <Button Grid.Column="1" Content="Atualizar lista" Margin="8,0,0,0" VerticalAlignment="Bottom" Click="BtnRefresh_Click"/>
+                                    <ui:NumberBox x:Name="NbWait" Grid.Column="2" Value="25" Minimum="5" Maximum="120" Margin="8,0,0,0" Width="150"
+                                                  ui:ControlHelper.Header="Espera (s)" SpinButtonPlacementMode="Compact"/>
+                                </Grid>
+                                <TextBlock x:Name="TxtDeviceHint" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <Button x:Name="BtnInstall" Style="{StaticResource AccentButtonStyle}" Content="2. Instalar no aparelho" Click="BtnInstall_Click"/>
+                                    <CheckBox x:Name="ChkFresh" Content="Começar do zero (recopiar o jogo)" Margin="14,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                                                <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="Resultado"/>
+                                    <ProgressBar x:Name="Progress" Grid.Column="1" Width="160" IsIndeterminate="True" Visibility="Collapsed" Margin="0,0,0,10"/>
+                                </Grid>
+                                <TextBlock x:Name="TxtStatus" TextWrapping="Wrap" Text="Escolha o APK do jogo para começar."/>
+                                <StackPanel x:Name="FindingsPanel" Margin="0,8,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button x:Name="BtnShowApk" Content="Mostrar APK final" Click="BtnShowApk_Click"/>
+                                    <Button x:Name="BtnOpenLog" Content="Abrir log completo" Margin="8,0,0,0" Click="BtnOpenLog_Click"/>
+                                    <Button x:Name="BtnCancel" Content="Cancelar" Margin="8,0,0,0" Click="BtnCancel_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- =============================== DUMP =============================== -->
+                <Grid x:Name="PageDump" Visibility="Collapsed" Margin="28,20,28,12">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Dump do jogo" Style="{StaticResource PageTitle}"/>
+                        <TextBlock x:Name="TxtDumpStatus" Style="{StaticResource Muted}" Margin="0,2,0,10"
+                                   Text="Gere o dump do jogo (libil2cpp.so + global-metadata.dat, o mesmo processo do Il2CppDumper)."/>
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox x:Name="TbQuery" ui:ControlHelper.PlaceholderText="Buscar classe (namespace.Nome)…" TextChanged="TbQuery_TextChanged"/>
+                        <CheckBox x:Name="ChkMembers" Grid.Column="1" Content="Buscar também em membros" Margin="12,0,0,0" Click="TbQuery_TextChanged"/>
+                        <Button x:Name="BtnDump" Grid.Column="2" Style="{StaticResource AccentButtonStyle}" Content="Gerar dump" Margin="12,0,0,0" Click="BtnDump_Click"/>
+                        <Button x:Name="BtnDumpFolder" Grid.Column="3" Content="Abrir pasta do dump" Margin="8,0,0,0" Click="BtnDumpFolder_Click"/>
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="320"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <DockPanel>
+                            <TextBlock x:Name="TxtCount" DockPanel.Dock="Bottom" Style="{StaticResource Muted}" Margin="0,6,0,0"/>
+                            <ListBox x:Name="LbTypes" ItemContainerStyle="{StaticResource TightItem}" FontFamily="Cascadia Mono, Consolas" FontSize="12" SelectionChanged="LbTypes_SelectionChanged"/>
+                        </DockPanel>
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="2*"/><RowDefinition Height="8"/><RowDefinition Height="*"/><RowDefinition Height="8"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtMatch" VerticalAlignment="Center" TextWrapping="Wrap" Style="{StaticResource Muted}" Text="Selecione uma classe."/>
+                                <Button x:Name="BtnPrevMatch" Grid.Column="1" Content="◀ Anterior" Margin="8,0,0,0" IsEnabled="False" Click="BtnPrevMatch_Click"/>
+                                <Button x:Name="BtnNextMatch" Grid.Column="2" Content="Próxima ▶" Margin="6,0,0,0" IsEnabled="False" Click="BtnNextMatch_Click"/>
+                            </Grid>
+                            <RichTextBox x:Name="RbClass" Grid.Row="1" Style="{StaticResource CodeBox}"/>
+                            <ListBox x:Name="LbMethods" Grid.Row="3" ItemContainerStyle="{StaticResource TightItem}" FontFamily="Cascadia Mono, Consolas" FontSize="12" SelectionChanged="LbMethods_SelectionChanged"/>
+                            <Grid Grid.Row="5">
+                                <RichTextBox x:Name="RbSnippet" Style="{StaticResource CodeBox}"/>
+                                <Button x:Name="BtnCopySnippet" Content="Copiar" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,22,0" Click="BtnCopySnippet_Click"/>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- =============================== EXPLORAR =============================== -->
+                <Grid x:Name="PageExplore" Visibility="Collapsed" Margin="28,20,28,12">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Explorar o jogo" Style="{StaticResource PageTitle}"/>
+                        <TextBlock x:Name="TxtExStatus" Style="{StaticResource Muted}" Margin="0,2,0,10" TextWrapping="Wrap"
+                                   Text="Separa as classes do dump por função (UI, batalha, rede, dados…), pelos nomes. Gere o dump na aba Dump primeiro."/>
+                    </StackPanel>
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TbExQuery" ui:ControlHelper.PlaceholderText="Buscar classe, namespace ou base…" TextChanged="ExFilter_Changed"/>
+                        <ComboBox x:Name="CbExDom" Grid.Column="1" Width="200" Margin="8,0,0,0" SelectionChanged="ExFilter_Changed" ToolTip="Domínio"/>
+                        <ComboBox x:Name="CbExSub" Grid.Column="2" Width="190" Margin="8,0,0,0" SelectionChanged="ExFilter_Changed" ToolTip="Subdomínio"/>
+                        <ComboBox x:Name="CbExConf" Grid.Column="3" Width="140" Margin="8,0,0,0" SelectionChanged="ExFilter_Changed" ToolTip="Confiança da classificação"/>
+                        <Button x:Name="BtnExReindex" Grid.Column="4" Content="Reindexar" Margin="8,0,0,0" Click="BtnExReindex_Click"
+                                ToolTip="Relê o dump.cs e reaplica as regras (use depois de gerar um dump novo)"/>
+                        <Button x:Name="BtnExFolder" Grid.Column="5" Content="Abrir pasta" Margin="8,0,0,0" Click="BtnExFolder_Click"/>
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="430"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                                <TextBlock x:Name="TxtExCount" Style="{StaticResource Muted}"/>
+                                <WrapPanel Margin="0,6,0,0">
+                                    <Button x:Name="BtnExProfile" Content="Perfil para IA" Margin="0,0,8,0" Click="BtnExProfile_Click"
+                                            ToolTip="Gera um resumo compacto do dump para colar num chat de IA, que devolve regras de classificação"/>
+                                    <Button x:Name="BtnExImport" Content="Importar regras da IA…" Click="BtnExImport_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <DataGrid x:Name="DgExClasses" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                                      GridLinesVisibility="None" CanUserAddRows="False" EnableRowVirtualization="True" SelectionChanged="DgExClasses_SelectionChanged" MouseDoubleClick="DgExClasses_DoubleClick">
+                                <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Classe" Width="*" SortMemberPath="Nome" ClipboardContentBinding="{Binding Nome}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="soft" local:CodeCell.Text="{Binding Nome}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Dom." Width="66" SortMemberPath="Dominio" ClipboardContentBinding="{Binding Dominio}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="dom" local:CodeCell.Text="{Binding Dominio}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Mét." Width="48" SortMemberPath="Metodos" ClipboardContentBinding="{Binding Metodos}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="muted" local:CodeCell.Text="{Binding Metodos}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Conf." Width="68" SortMemberPath="Conf" ClipboardContentBinding="{Binding Conf}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="{Binding Conf}" local:CodeCell.Text="{Binding Conf}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                        <Grid Grid.Column="2">
+                            <!-- uma aba por classe: clique simples na lista usa a aba de previa (italico); duplo clique ou "Quem usa" abrem abas fixas -->
+                            <TabControl x:Name="TabsEx" SelectionChanged="TabsEx_SelectionChanged" Padding="0,6,0,0">
+                                <!-- barra de abas em UMA linha com rolagem (o padrao do WPF quebra em varias linhas e troca a ordem das abas) -->
+                                <TabControl.Template>
+                                    <ControlTemplate TargetType="TabControl">
+                                        <Grid>
+                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+                                                <StackPanel IsItemsHost="True" Orientation="Horizontal"/>
+                                            </ScrollViewer>
+                                            <ContentPresenter Grid.Row="1" ContentSource="SelectedContent" Margin="0,8,0,0"/>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </TabControl.Template>
+                            </TabControl>
+                            <TextBlock x:Name="TxtExEmpty" Style="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                                       Text="Escolha uma classe na lista.&#10;Duplo clique mantém a aba aberta, para comparar várias classes."/>
+                        </Grid>
+                    </Grid>
+                </Grid>
+
+                <!-- =============================== AMBIENTE =============================== -->
+                <ScrollViewer x:Name="PageEnv" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="28,20,28,12" MaxWidth="1000" HorizontalAlignment="Stretch">
+                        <TextBlock Text="Ambiente" Style="{StaticResource PageTitle}"/>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,12"
+                                   Text="O que vem no pacote (apktool, baksmali, APKEditor, Il2CppDumper) e o que precisa estar instalado no PC (JDK, Android SDK, NDK, CMake)."/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button x:Name="BtnEnvSetup" Style="{StaticResource AccentButtonStyle}" Content="Configurar ambiente" Margin="0,0,8,0" Visibility="Collapsed" Click="BtnEnvSetup_Click"
+                                    ToolTip="Baixa e instala sozinho o que falta: JDK, Android SDK/NDK/CMake e as ferramentas (tudo na pasta do app)"/>
+                            <Button x:Name="BtnEnvCheck" Content="Verificar ambiente" Click="BtnEnvCheck_Click"/>
+                            <Button x:Name="BtnEnvFix" Content="Verificar e criar o keystore" Margin="8,0,0,0" Click="BtnEnvFix_Click"/>
+                            <Button x:Name="BtnEnvCancel" Content="Cancelar" Margin="8,0,0,0" Visibility="Collapsed" Click="BtnEnvCancel_Click"/>
+                        </StackPanel>
+                        <ProgressBar x:Name="PbEnv" IsIndeterminate="True" Visibility="Collapsed" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="TxtEnvStatus" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                        <Border Style="{StaticResource Card}"><StackPanel x:Name="EnvPanel"/></Border>
+                    </StackPanel>
+                </ScrollViewer>
+                </Grid>
+            </Grid>
+        </ui:NavigationView>
+
+        <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Background="Transparent"/>
+        <Grid x:Name="LogPanel" Grid.Row="2" Margin="12,0,12,12">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <!-- barra do log: pausar, limpar, filtrar, nivel, rolar, copiar, salvar -->
+            <WrapPanel Margin="0,0,0,4">
+                <ToggleButton x:Name="TgLogPause" Content="⏸ Pausar" Margin="0,0,8,4" Click="TgLogPause_Click"
+                              ToolTip="Congela a tela para você ler; as linhas continuam sendo guardadas e aparecem ao continuar"/>
+                <Button x:Name="BtnLogClear" Content="Limpar" Margin="0,0,8,4" Click="BtnLogClear_Click" ToolTip="Apaga o log"/>
+                <TextBox x:Name="TbLogFilter" Width="230" Margin="0,0,8,4" ui:ControlHelper.PlaceholderText="Filtrar o log… (Ctrl+F)" TextChanged="LogFilter_Changed"
+                         ToolTip="Mostra só as linhas que contêm o texto (sem diferenciar maiúsculas). Esc limpa."/>
+                <ComboBox x:Name="CbLogLevel" Width="170" Margin="0,0,8,4" SelectionChanged="LogFilter_Changed" ToolTip="Nível das linhas do logcat (I/W/E)"/>
+                <CheckBox x:Name="ChkLogScroll" Content="Rolar sozinho" IsChecked="True" Margin="0,0,8,4" MinWidth="0"/>
+                <Button x:Name="BtnLogCopy" Content="Copiar" Margin="0,0,8,4" Click="BtnLogCopy_Click" ToolTip="Copia o trecho selecionado, ou o log inteiro (já filtrado)"/>
+                <Button x:Name="BtnLogSave" Content="Salvar…" Margin="0,0,12,4" Click="BtnLogSave_Click" ToolTip="Salva o log inteiro (já filtrado) num arquivo de texto"/>
+                <TextBlock x:Name="TxtLogCount" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,0,4"/>
+            </WrapPanel>
+            <TextBox x:Name="TbLog" Grid.Row="1" Style="{StaticResource Mono}" TextChanged="TbLog_TextChanged"/>
+        </Grid>
+    </Grid>
+</Window>

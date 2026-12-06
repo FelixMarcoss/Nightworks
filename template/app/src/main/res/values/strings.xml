@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ImGui Surface Test</string>
+    <string name="overlay_permission_is_required_in_order_to_show_mod_menu_restart_the_game_after_you_allow_permission">Overlay permission is required in order to show mod menu. Restart the game after you allow permission</string>
+</resources>

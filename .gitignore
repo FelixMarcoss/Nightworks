@@ -1,0 +1,21 @@
+# build output
+bin/
+obj/
+dist/
+Resources/
+*.user
+.vs/
+
+# created at run time when you run from source (the app downloads/creates these next to the template)
+/tools/
+/env/
+/work/
+/gui_settings.json
+/gui_error.log
+
+# test scratch
+*.apk
+*.xapk
+*.apks
+dump.cs
+DummyDll/

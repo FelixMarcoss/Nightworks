@@ -1,0 +1,70 @@
+<UserControl x:Class="ModMenuTool.UI.ExClassView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
+        xmlns:local="clr-namespace:ModMenuTool.UI">
+    <!-- Uma classe do dump: cabecalho + abas Membros / Codigo / Usos / Hook. Cada aba de classe do Explorar tem a sua instancia. -->
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="SemiBold" Text="Selecione uma classe" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="TxtInfo" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+        </StackPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <Button x:Name="BtnHook" Style="{StaticResource AccentButtonStyle}" Content="Hook de log do método" Margin="0,0,8,6" Click="BtnHook_Click"
+                    ToolTip="Gera o hook que só registra no log e copia para colar no Mods.h"/>
+            <Button x:Name="BtnUsos" Content="Quem usa" Margin="0,0,8,6" Click="BtnUsos_Click"
+                    ToolTip="Onde este tipo aparece no dump: campos, propriedades, parâmetros, retornos e herança"/>
+            <Button x:Name="BtnCode" Content="Ver código" Margin="0,0,8,6" Click="BtnCode_Click"/>
+            <Button x:Name="BtnDomain" Content="Mudar domínio…" Margin="0,0,8,6" Click="BtnDomain_Click"/>
+        </WrapPanel>
+        <TabControl x:Name="Tabs" Grid.Row="2" SelectionChanged="Tabs_SelectionChanged">
+            <TabItem x:Name="TabMembers" Header="Membros">
+                <Grid Margin="0,8,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBox x:Name="TbMember" Width="260" ui:ControlHelper.PlaceholderText="Filtrar membros…" TextChanged="Member_Changed"/>
+                        <CheckBox x:Name="ChkMethods" Content="só métodos" IsChecked="True" Margin="12,0,0,0" Click="Member_Changed"/>
+                    </StackPanel>
+                    <DataGrid x:Name="DgMembers" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                              HeadersVisibility="Column" GridLinesVisibility="None" CanUserAddRows="False" FontFamily="Cascadia Mono, Consolas" FontSize="12"
+                              Sorting="DgMembers_Sorting" ContextMenuOpening="DgMembers_ContextMenuOpening">
+                        <DataGrid.ContextMenu><ContextMenu/></DataGrid.ContextMenu>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Nome" Width="220" SortMemberPath="Nome" ClipboardContentBinding="{Binding Nome}"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                <DockPanel Margin="{Binding Recuo}">
+                                    <!-- seta: mostra os subcampos do tipo deste campo -->
+                                    <Border Width="18" Background="Transparent" Cursor="Hand" MouseLeftButtonDown="Seta_Click">
+                                        <TextBlock Text="{Binding Seta}" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource SystemControlForegroundAccentBrush}"/>
+                                    </Border>
+                                    <TextBlock Style="{StaticResource CellText}" Margin="2,0,2,0" local:CodeCell.Role="{Binding Kind}" local:CodeCell.Text="{Binding Nome}"/>
+                                </DockPanel>
+                            </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Papel" Width="130" SortMemberPath="Papel" ClipboardContentBinding="{Binding Papel}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="muted" local:CodeCell.Text="{Binding Papel}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="RVA / Offset" Width="118" SortMemberPath="Rva" ClipboardContentBinding="{Binding Rva}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="rva" local:CodeCell.Text="{Binding Rva}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Assinatura" Width="*" SortMemberPath="Sig" ClipboardContentBinding="{Binding Sig}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" Background="Transparent" local:CodeCell.Role="sig" local:CodeCell.Text="{Binding Sig}" MouseMove="Sig_MouseMove" MouseLeftButtonUp="Sig_Click"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="TabCode" Header="Código"><RichTextBox x:Name="RbCode" Style="{StaticResource CodeBox}" Margin="0,8,0,0" IsDocumentEnabled="True" PreviewMouseMove="RbCode_MouseMove" PreviewMouseLeftButtonUp="RbCode_Click"/></TabItem>
+            <TabItem x:Name="TabUsos" Header="Usos">
+                <Grid Margin="0,8,0,0">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock x:Name="TxtUsos" Style="{StaticResource Muted}" Margin="0,0,0,6" Text="Clique em “Quem usa” para procurar."/>
+                    <DataGrid x:Name="DgUsos" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column"
+                              GridLinesVisibility="None" CanUserAddRows="False" FontFamily="Cascadia Mono, Consolas" FontSize="12" MouseDoubleClick="DgUsos_DoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Como" Width="132" SortMemberPath="Como" ClipboardContentBinding="{Binding Como}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="keyword" local:CodeCell.Text="{Binding Como}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Classe" Width="190" SortMemberPath="Classe" ClipboardContentBinding="{Binding Classe}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="type" local:CodeCell.Text="{Binding Classe}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Membro" Width="170" SortMemberPath="Membro" ClipboardContentBinding="{Binding Membro}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="{Binding MKind}" local:CodeCell.Text="{Binding Membro}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Dom." Width="62" SortMemberPath="Dominio" ClipboardContentBinding="{Binding Dominio}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="dom" local:CodeCell.Text="{Binding Dominio}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Assinatura" Width="*" SortMemberPath="Sig" ClipboardContentBinding="{Binding Sig}"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Style="{StaticResource CellText}" local:CodeCell.Role="sig" local:CodeCell.Text="{Binding Sig}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="TabHook" Header="Hook"><RichTextBox x:Name="RbHook" Style="{StaticResource CodeBox}" Margin="0,8,0,0"/></TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

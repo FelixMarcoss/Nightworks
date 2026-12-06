@@ -1,0 +1,101 @@
+plugins {
+    id 'com.android.application'
+}
+
+apply plugin: 'stringfog'
+
+// å¯¼å…¥RandomKeyGeneratorç±»ï¼Œå¦‚æžœä¸ä½¿ç”¨RandomKeyGeneratorï¼Œå¯ä»¥åˆ é™¤æ­¤è¡Œ
+
+import com.github.megatronking.stringfog.plugin.StringFogMode
+import com.github.megatronking.stringfog.plugin.kg.RandomKeyGenerator
+
+stringfog {
+    enable true
+    debug false
+    // æŒ‡å®šåŠ è§£å¯†çš„å…·ä½“å®žçŽ°ç±»ï¼Œå¯ä»¥ç”¨é»˜è®¤å®žçŽ°çš„xoråº“æˆ–è€…aes-cbcåº“ï¼Œä¹Ÿå¯ä»¥è‡ªå·±å®šåˆ¶å®žçŽ°ï¼Œè®°å¾—é…ç½®dependencies
+    implementation 'com.github.megatronking.stringfog.xor.StringFogImpl'
+    // æŒ‡å®šéœ€åŠ å¯†çš„ä»£ç åŒ…è·¯å¾„ï¼Œå¯é…ç½®å¤šä¸ªï¼ŒæœªæŒ‡å®šå°†é»˜è®¤å…¨éƒ¨åŠ å¯†
+    fogPackages = ["com.github.megatronking.stringfog", "org.muffin.imgui", "org.muffin.imgui.muffin"]
+    // å¯é€‰ï¼ˆ3.0ç‰ˆæœ¬æ–°å¢žï¼‰ï¼šæŒ‡å®šå¯†é’¥ç”Ÿæˆå™¨ï¼Œé»˜è®¤ä½¿ç”¨é•¿åº¦8çš„éšæœºå¯†é’¥ï¼ˆæ¯ä¸ªå­—ç¬¦ä¸²å‡æœ‰ä¸åŒéšæœºå¯†é’¥ï¼‰,
+    // ä¹Ÿå¯ä»¥æŒ‡å®šä¸€ä¸ªå›ºå®šçš„å¯†é’¥ï¼šHardCodeKeyGenerator("This is a key")
+    kg new RandomKeyGenerator()
+    // å¯é€‰ï¼ˆ4.0ç‰ˆæœ¬æ–°å¢žï¼‰ï¼šç”¨äºŽæŽ§åˆ¶å­—ç¬¦ä¸²åŠ å¯†åŽåœ¨å­—èŠ‚ç ä¸­çš„å­˜åœ¨å½¢å¼, é»˜è®¤ä¸ºbase64ï¼Œ
+    // ä¹Ÿå¯ä»¥ä½¿ç”¨textæˆ–è€…bytes
+    mode StringFogMode.base64
+}
+
+android {
+    namespace 'org.muffin.imgui'
+    ndkVersion '28.2.13676358'
+    compileSdk 36
+    // fixa a versao que o setup automatico instala (sem isto o Android Gradle Plugin pede a 35.0.0, que um PC limpo nao tem)
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId "org.muffin.muffinator"
+        minSdk 24
+        targetSdk 34
+        versionCode 101
+        versionName "1.0.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++17'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.31.6'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/cpp/third_party/shadowhook/libs']
+        }
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    // ShadowHook 1.0.10 (a mesma do template ModMenu, funciona sob a traducao ARM do MuMu) vem como .so em
+    // src/main/cpp/third_party/shadowhook/libs, empacotado via jniLibs abaixo; sem dependencia Maven.
+    // A 2.0.1 falhava no init (errno 12, INIT_LINKER) no MuMu; ela fica guardada em UnityModTemplate/tools.
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    // è¿™é‡Œè¦å’Œä¸Šé¢é€‰ç”¨çš„åŠ è§£å¯†ç®—æ³•åº“ä¸€è‡´ï¼Œç”¨äºŽè¿è¡Œæ—¶è§£å¯†ã€‚
+    implementation 'com.github.megatronking.stringfog:xor:5.0.0'
+}

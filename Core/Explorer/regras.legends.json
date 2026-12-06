@@ -1,0 +1,4868 @@
+{
+ "versao": 1,
+ "dominios": [
+  {
+   "chave": "UI",
+   "nome": "UI / Interface",
+   "desc": "Telas, dialogos, popups, widgets, HUD, botoes, icones, listas e animacao de UI."
+  },
+  {
+   "chave": "CENA",
+   "nome": "Cenas e Navegacao",
+   "desc": "Ciclo de vida de cena (SceneBase), controladores de tela, fluxos de transicao e loading."
+  },
+  {
+   "chave": "BTL",
+   "nome": "Batalha em Acao",
+   "desc": "Combate 3D em tempo real: BattleManager, times, arts, dano, condicoes, producao de golpes."
+  },
+  {
+   "chave": "TACT",
+   "nome": "Batalha Tatica",
+   "desc": "Modo tatico/auto-batalha: mapa de nos, simulacao, progresso, replay, resultado e ranking."
+  },
+  {
+   "chave": "PVP",
+   "nome": "PvP e Multiplayer",
+   "desc": "Matching P2P, rating/temporadas, guilda (Cargo), GvG, torneio, replay de partidas, amistoso."
+  },
+  {
+   "chave": "REDE",
+   "nome": "Rede e Protocolo",
+   "desc": "SCREAM API, RPC (ClientRequest), DTOs Request/Response, serializacao, login/takeover, sessao."
+  },
+  {
+   "chave": "DADOS",
+   "nome": "Dados Mestres",
+   "desc": "Tabelas master (*_master.Data), agregadores, proxies e conversao de dados de configuracao."
+  },
+  {
+   "chave": "SAVE",
+   "nome": "Save, Conta e Sessao",
+   "desc": "Save local (LocalSave), UserData, migracao/conta, cache de usuario."
+  },
+  {
+   "chave": "CHAR",
+   "nome": "Personagens e Equipamentos",
+   "desc": "Personagem, equipamento, party/deck, support card, formas, aprimoramento (Plenty), trend."
+  },
+  {
+   "chave": "GACHA",
+   "nome": "Gacha, Loja e Monetizacao",
+   "desc": "Gacha, loja, dispenser, IAP/compras, roleta, bingo, box gacha (Baggage)."
+  },
+  {
+   "chave": "MISSAO",
+   "nome": "Missoes e Progressao",
+   "desc": "Missoes, diarias, login bonus, conquistas, ranking de progresso, tutorial, passe."
+  },
+  {
+   "chave": "HIST",
+   "nome": "Historia e ADV",
+   "desc": "Motor de visual novel (Utage), comandos ADV, cenas de historia, episodios."
+  },
+  {
+   "chave": "EVENTO",
+   "nome": "Eventos e Modos Especiais",
+   "desc": "Invasao, torre, total battle, dispatch, AR (Align), raid, coop e modos de evento."
+  },
+  {
+   "chave": "AUDIO",
+   "nome": "Audio",
+   "desc": "BGM, SE, vozes, CriWare/ADX, mixagem e cues de som."
+  },
+  {
+   "chave": "GRAF",
+   "nome": "Graficos e Producao",
+   "desc": "Render/URP, filtros, camera, VFX, Unico (script de producao), animacao e materiais."
+  },
+  {
+   "chave": "L10N",
+   "nome": "Localizacao",
+   "desc": "Chaves de texto, tabelas por categoria e selecao de idioma."
+  },
+  {
+   "chave": "IA",
+   "nome": "Inteligencia Artificial",
+   "desc": "BehaviorDesigner, arvores de comportamento, IA/NPC de batalha e dados de IA."
+  },
+  {
+   "chave": "SDK",
+   "nome": "SDKs e Plataforma",
+   "desc": "Firebase, Adjust, Google Play, Facebook/Twitter, compras, analytics, anti-cheat, BNID."
+  },
+  {
+   "chave": "UTIL",
+   "nome": "Utilitarios e Infra",
+   "desc": "Singleton, extensoes, JSON/serialize, cripto, debug, math, input, corrotinas."
+  },
+  {
+   "chave": "ASSET",
+   "nome": "Assets e Recursos",
+   "desc": "Holders de asset, AssetBundle, download e cache de recursos."
+  },
+  {
+   "chave": "EXT",
+   "nome": "Bibliotecas Externas",
+   "desc": "Assemblies de terceiros/motor (Unity, .NET, SCREAM, SDKs) fora do Assembly-CSharp."
+  },
+  {
+   "chave": "OUTRO",
+   "nome": "Nao Classificado",
+   "desc": "Sem sinal suficiente para atribuir dominio (revisar manualmente)."
+  }
+ ],
+ "regras": [
+  {
+   "tipo": "ns_prefix",
+   "valor": "GameUI",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "Widgets e telas de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.Api",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "API/DTO do SCREAM",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.Login.Api",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "API de login",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.Plogger.Api",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "API de log/telemetria",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.UI",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI do framework",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.Graphic",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Grafico do framework",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Scream.Info",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "Info de servidor",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SCREAM",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "Framework",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.AssetBundles",
+   "peso": 92,
+   "dominio": "ASSET",
+   "sub": "AssetBundles",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.SNS",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "SNS/BNID",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.SNS.BNID",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "BNID",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.SNS.GoogleSignIn",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Google Sign-In",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.Purchase",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Compras",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.Takeover",
+   "peso": 92,
+   "dominio": "SAVE",
+   "sub": "Takeover de conta",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.Util",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Util do framework",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.NetworkConfigDebug",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "Debug de rede",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.DebugUtils",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Debug",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.FontUtil",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Fonte",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM.BNE",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "BNE",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.SCREAM",
+   "peso": 92,
+   "dominio": "REDE",
+   "sub": "Framework SCREAM",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.TRAD",
+   "peso": 92,
+   "dominio": "L10N",
+   "sub": "Traducao",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.Arrow.Utility.UI",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI util",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dimps.BundleAccessDatabase",
+   "peso": 92,
+   "dominio": "ASSET",
+   "sub": "Bundle DB",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Utage",
+   "peso": 92,
+   "dominio": "HIST",
+   "sub": "Motor ADV Utage",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UtageExtensions",
+   "peso": 92,
+   "dominio": "HIST",
+   "sub": "Extensoes Utage",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Utage.RenderPipeline",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Render Utage",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Unico",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Motor de producao Unico",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "GameScene",
+   "peso": 92,
+   "dominio": "CENA",
+   "sub": "Cenas do jogo",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "GameSceneUI",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI de cena",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Btl",
+   "peso": 92,
+   "dominio": "BTL",
+   "sub": "Batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "TactBtl",
+   "peso": 92,
+   "dominio": "TACT",
+   "sub": "Batalha tatica",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "GvG",
+   "peso": 92,
+   "dominio": "PVP",
+   "sub": "Guild vs Guild",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Sequence",
+   "peso": 92,
+   "dominio": "BTL",
+   "sub": "Sequenciador de fases da batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "AssetHolder",
+   "peso": 92,
+   "dominio": "ASSET",
+   "sub": "Holders de asset",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "App.Graphic",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Graficos do app",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "ssys.Graphic",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Graficos",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "CameraStackCtrl",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Camera",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SplitLocalizeCategory",
+   "peso": 92,
+   "dominio": "L10N",
+   "sub": "Categorias de localizacao",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Search",
+   "peso": 92,
+   "dominio": "CHAR",
+   "sub": "Busca/filtro de personagem e equip",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "BehaviorDesigner",
+   "peso": 92,
+   "dominio": "IA",
+   "sub": "Behavior trees",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "BehaviorDesignerExpantion",
+   "peso": 92,
+   "dominio": "IA",
+   "sub": "Extensoes de behavior",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "RecommendPop",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "Popup de recomendacao",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "data",
+   "peso": 92,
+   "dominio": "DADOS",
+   "sub": "Dados master",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "master",
+   "peso": 92,
+   "dominio": "DADOS",
+   "sub": "Dados master",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "uTools",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Utilitarios",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Util",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Utilitarios",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Dom",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Helper DOM/serialize",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Serialize",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Serializacao",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "GizmosDebug",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Debug",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "PrefabEvolution",
+   "peso": 92,
+   "dominio": "GRAF",
+   "sub": "Ferramenta de prefab",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "InkTransitionSample",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "Transicao",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SocialConnector",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Login social",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "TwitterKit",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Twitter",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Google",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Google Play",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Firebase",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Firebase",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Unity.Services",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Unity Services",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UnityEngine.Purchasing",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "IAP",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UnityEngine.SignInWithApple",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Apple Sign-In",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Hotfix.UnityEngine.Purchasing",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "IAP hotfix",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "NativeGallery",
+   "peso": 92,
+   "dominio": "SDK",
+   "sub": "Galeria nativa",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "ItemPack",
+   "peso": 92,
+   "dominio": "CHAR",
+   "sub": "Pacote de itens",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Common",
+   "peso": 92,
+   "dominio": "UTIL",
+   "sub": "Comum",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "Character.Common",
+   "peso": 92,
+   "dominio": "CHAR",
+   "sub": "Personagem comum",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SelectedCountTextView",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SelectedEquipIconView",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "SpecialConditionsInduction",
+   "peso": 92,
+   "dominio": "BTL",
+   "sub": "Condicoes especiais",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "BattleAbility",
+   "peso": 92,
+   "dominio": "BTL",
+   "sub": "Habilidade de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "GameUi",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UnityEngine.UI",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI do Unity",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UnityEngine.UIElements",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "UI Toolkit",
+   "nota": ""
+  },
+  {
+   "tipo": "ns_prefix",
+   "valor": "UnityEngine.EventSystems",
+   "peso": 92,
+   "dominio": "UI",
+   "sub": "Eventos de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SceneBase",
+   "peso": 88,
+   "dominio": "CENA",
+   "sub": "Cena base",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SceneBase.SceneSerializeParam",
+   "peso": 88,
+   "dominio": "CENA",
+   "sub": "Parametro de cena",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "DialogBase",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Dialogo",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "UIPanel",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Painel de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "IconBase",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Icone de lista",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "IconSelectableBase",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Icone selecionavel",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "ButtonExpansion",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Botao",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "MenuControllerBase",
+   "peso": 88,
+   "dominio": "CENA",
+   "sub": "Controlador de menu",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "RankingSceneBase",
+   "peso": 88,
+   "dominio": "CENA",
+   "sub": "Cena de ranking",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "CargoSceneBase",
+   "peso": 88,
+   "dominio": "PVP",
+   "sub": "Cena de guilda",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "DopMatchingSceneBase",
+   "peso": 88,
+   "dominio": "EVENTO",
+   "sub": "Matching coop",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "DopBattleDetailBase",
+   "peso": 88,
+   "dominio": "EVENTO",
+   "sub": "Detalhe coop",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "DopBattleResultBase",
+   "peso": 88,
+   "dominio": "EVENTO",
+   "sub": "Resultado coop",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "StoryControllerBase",
+   "peso": 88,
+   "dominio": "HIST",
+   "sub": "Controlador de historia",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "NumberViewControllerBase",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "View de numero",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "GashaResultControllerBase",
+   "peso": 88,
+   "dominio": "GACHA",
+   "sub": "Resultado de gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "MasterSaveBase",
+   "peso": 88,
+   "dominio": "DADOS",
+   "sub": "Tabela master",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "MasterGroupBase",
+   "peso": 88,
+   "dominio": "DADOS",
+   "sub": "Grupo master",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SaveBase",
+   "peso": 88,
+   "dominio": "SAVE",
+   "sub": "Save base",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "LocalSaveBase",
+   "peso": 88,
+   "dominio": "SAVE",
+   "sub": "Save local",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "HolderBase",
+   "peso": 88,
+   "dominio": "ASSET",
+   "sub": "Holder de asset",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Response",
+   "peso": 88,
+   "dominio": "REDE",
+   "sub": "Resposta da API",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Request",
+   "peso": 88,
+   "dominio": "REDE",
+   "sub": "Requisicao da API",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "StringN",
+   "peso": 88,
+   "dominio": "REDE",
+   "sub": "String de protocolo",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "AdvCommand",
+   "peso": 88,
+   "dominio": "HIST",
+   "sub": "Comando ADV",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "UnicoScriptBase",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Script Unico",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "AbilityTriggerBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Trigger de habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "AbilityEffectBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Efeito de habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "AbilityExpressionBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Expressao de habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "AbilityEvaluator",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Avaliador de habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "CharacterTargetableAbilityEffect",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Efeito alvo",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "EffectBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Efeito",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Conditional",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Condicional",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Condition",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Condicao",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "BattleManager.TutorialRoundBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Tutorial de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "BattleManager.TutorialDialogBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Tutorial de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "BattleManager.FlowBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Fluxo de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "BattleManager.TutorialFlowBase",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Tutorial de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "IPeerNetworkManager",
+   "peso": 88,
+   "dominio": "PVP",
+   "sub": "Interface P2P",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "PeerSyncMonoBehaviour",
+   "peso": 88,
+   "dominio": "PVP",
+   "sub": "Sincronizacao P2P",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "PeerSyncSingletonMonoBehaviour",
+   "peso": 88,
+   "dominio": "PVP",
+   "sub": "Sincronizacao P2P",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SingletonMonoBehaviour",
+   "peso": 88,
+   "dominio": "UTIL",
+   "sub": "Singleton",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "ScriptableObject",
+   "peso": 88,
+   "dominio": "DADOS",
+   "sub": "Asset de dados",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "ScriptableRenderPass",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "URP pass",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "ScriptableRendererFeature",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "URP feature",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "VolumeComponent",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Post processing",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "TweenBase",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Animacao UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "FlickInput",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Input de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SelectableListModel",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Modelo de lista",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "PropertyAttribute",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Atributo de inspector",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "GashaResultControllerBase",
+   "peso": 88,
+   "dominio": "GACHA",
+   "sub": "Resultado gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Conditional",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Condicional de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Graphic",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Grafico de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Image",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Imagem de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Text",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Texto de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Button",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Botao",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Selectable",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Selecionavel",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "ScrollRect",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Scroll",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "LayoutGroup",
+   "peso": 88,
+   "dominio": "UI",
+   "sub": "Layout de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "PlayerController",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Controlador de personagem",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "NormalCameraBase",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Camera",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "PrefabInstanceGenerator",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Gerador de instancias",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "Projectile",
+   "peso": 88,
+   "dominio": "BTL",
+   "sub": "Projetil",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "KeyImplBase",
+   "peso": 88,
+   "dominio": "GRAF",
+   "sub": "Chave de animacao Unico",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "SoundPlayer",
+   "peso": 88,
+   "dominio": "AUDIO",
+   "sub": "Player de som",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "BattleSoundPlayer",
+   "peso": 88,
+   "dominio": "AUDIO",
+   "sub": "Player de som de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "base",
+   "valor": "CharacterInitializer",
+   "peso": 88,
+   "dominio": "CHAR",
+   "sub": "Inicializador de personagem",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Dialog",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Dialogo/popup",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Popup",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Popup",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Window",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Janela",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Panel",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Painel",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "View",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "View",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Button",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Botao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Icon",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Icone",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Node",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "No de lista",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Cell",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Celula",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Tab",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Aba",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Slider",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Slider",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Toggle",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Toggle",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Hud",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "HUD",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "HUD",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "HUD",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Canvas",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Canvas",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Screen",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Tela",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Plate",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Placa de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Badge",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Badge",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Gauge",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Gauge",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Header",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Cabecalho",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Banner",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Banner",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Scroll",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Scroll",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "ScrollView",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Scroll",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Dropdown",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Dropdown",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "InputField",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Campo de input",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Selector",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Seletor",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Checkbox",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Checkbox",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Toast",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Toast",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Notify",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Aviso de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Notice",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Aviso de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Setter",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Setter de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Label",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Label",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Scene",
+   "peso": 62,
+   "dominio": "CENA",
+   "sub": "Cena",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Flow",
+   "peso": 62,
+   "dominio": "CENA",
+   "sub": "Fluxo de tela",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Transition",
+   "peso": 62,
+   "dominio": "UI",
+   "sub": "Transicao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Loader",
+   "peso": 62,
+   "dominio": "ASSET",
+   "sub": "Carregador",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Downloader",
+   "peso": 62,
+   "dominio": "ASSET",
+   "sub": "Downloader",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "BattleManager",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "BattleManager",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "TeamStatus",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Status do time",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Arts",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Arts",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Damage",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Dano",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Ailment",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Status negativo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Ability",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Crampe",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Crampe",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Recorder",
+   "peso": 62,
+   "dominio": "BTL",
+   "sub": "Gravador de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Request",
+   "peso": 62,
+   "dominio": "REDE",
+   "sub": "DTO de requisicao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Response",
+   "peso": 62,
+   "dominio": "REDE",
+   "sub": "DTO de resposta",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Api",
+   "peso": 62,
+   "dominio": "REDE",
+   "sub": "API",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "API",
+   "peso": 62,
+   "dominio": "REDE",
+   "sub": "API",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Protocol",
+   "peso": 62,
+   "dominio": "REDE",
+   "sub": "Protocolo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Matching",
+   "peso": 62,
+   "dominio": "PVP",
+   "sub": "Matching",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Rating",
+   "peso": 62,
+   "dominio": "PVP",
+   "sub": "Rating",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Replay",
+   "peso": 62,
+   "dominio": "PVP",
+   "sub": "Replay",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "MasterData",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Master data",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "MasterProxy",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Proxy master",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Data",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Dados/estrutura",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Info",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Informacao/estrutura",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Param",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Parametro",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Parameter",
+   "peso": 62,
+   "dominio": "DADOS",
+   "sub": "Parametro",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Party",
+   "peso": 62,
+   "dominio": "CHAR",
+   "sub": "Party",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Deck",
+   "peso": 62,
+   "dominio": "CHAR",
+   "sub": "Deck",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Equip",
+   "peso": 62,
+   "dominio": "CHAR",
+   "sub": "Equipamento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Gasha",
+   "peso": 62,
+   "dominio": "GACHA",
+   "sub": "Gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Gacha",
+   "peso": 62,
+   "dominio": "GACHA",
+   "sub": "Gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Mission",
+   "peso": 62,
+   "dominio": "MISSAO",
+   "sub": "Missao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Achievement",
+   "peso": 62,
+   "dominio": "MISSAO",
+   "sub": "Conquista",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Util",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Util",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Utility",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Util",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Helper",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Helper",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Extension",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Extensao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Extensions",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Extensao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Manager",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Manager generico",
+   "nota": ""
+  },
+  {
+   "tipo": "name_suffix",
+   "valor": "Singleton",
+   "peso": 62,
+   "dominio": "UTIL",
+   "sub": "Singleton",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "UI",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "UIMenu",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "UIPanel",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "UIDialog",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Hud",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "HUD de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "HUD",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "HUD de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Ugui",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "uGUI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Cmn",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "Comum de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Reco",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "Recomendacao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Battle",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Btl",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Arts",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Arts",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Combo",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Combo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Damage",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Dano",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Ability",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Habilidade",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Ailment",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Status",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Crampe",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Crampe",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "RisingRush",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Rising Rush",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Attack",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Ataque",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Hit",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Acerto",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Dead",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Morte/derrota",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Target",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Alvo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Gauge",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Gauge",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Qigong",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Qigong",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Legendary",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Legendary finish",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Dokabaki",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Dokabaki",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Tact",
+   "peso": 66,
+   "dominio": "TACT",
+   "sub": "Tatica",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "TactBtl",
+   "peso": 66,
+   "dominio": "TACT",
+   "sub": "Tatica",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "GvG",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Guild vs Guild",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Online",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Online",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Rating",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Rating",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Peer",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "P2P",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Pvp",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "PvP",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Tournament",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Torneio",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Replay",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Replay",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Friend",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Amigo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Coop",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Coop",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Guild",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Guilda",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Cargo",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Guilda (Cargo)",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Select6",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Selecao 6v3",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "ThreeWins",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "3 vitorias",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Waku",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Matching waku",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Matching",
+   "peso": 66,
+   "dominio": "PVP",
+   "sub": "Matching",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "ClientRequest",
+   "peso": 66,
+   "dominio": "REDE",
+   "sub": "RPC",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Scream",
+   "peso": 66,
+   "dominio": "REDE",
+   "sub": "SCREAM",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Api",
+   "peso": 66,
+   "dominio": "REDE",
+   "sub": "API",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Server",
+   "peso": 66,
+   "dominio": "REDE",
+   "sub": "Servidor",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Login",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Login",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Auth",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Autenticacao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Takeover",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Takeover",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Session",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Sessao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "LocalSave",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Save local",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "UserData",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Dados do usuario",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Save",
+   "peso": 66,
+   "dominio": "SAVE",
+   "sub": "Save",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Character",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Personagem",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Chara",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Personagem",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Equip",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Equipamento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Party",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Party",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Deck",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Deck",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Unit",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Unidade",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Support",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Support card",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Plenty",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Aprimoramento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Trend",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Trend",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Soul",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Soul boost",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Form",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Forma",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Powerup",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Power up",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Blueprint",
+   "peso": 66,
+   "dominio": "CHAR",
+   "sub": "Blueprint",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Gasha",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Gacha",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Shop",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Loja",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Dispenser",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Dispenser",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Roulette",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Roleta",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Bingo",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Bingo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Baggage",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Box gacha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "IAP",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "IAP",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Purchase",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Compra",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Product",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Produto",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Exchange",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Troca",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Medal",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Medalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Stone",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Pedra",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Premium",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Premium",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Pass",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Passe",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Mission",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Missao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "MissionPlan",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Plano de missao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Achievement",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Conquista",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Daily",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Diario",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "LoginBonus",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Login bonus",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Tutorial",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Tutorial",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Ranking",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Ranking",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Season",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Temporada",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Reward",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Recompensa",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Present",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Presente",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Challenge",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Desafio",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Score",
+   "peso": 66,
+   "dominio": "MISSAO",
+   "sub": "Score",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Story",
+   "peso": 66,
+   "dominio": "HIST",
+   "sub": "Historia",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Adv",
+   "peso": 66,
+   "dominio": "HIST",
+   "sub": "ADV",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Scenario",
+   "peso": 66,
+   "dominio": "HIST",
+   "sub": "Cenario",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Episode",
+   "peso": 66,
+   "dominio": "HIST",
+   "sub": "Episodio",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Chapter",
+   "peso": 66,
+   "dominio": "HIST",
+   "sub": "Capitulo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Invasion",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Invasao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Tower",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Torre",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "TotalBattle",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Total battle",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Total",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Total",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Dispatch",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Dispatch",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Align",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "AR/Align",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Raid",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Raid",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Super",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Super",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Middle",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Middle",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Anniversary",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Aniversario",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Box",
+   "peso": 66,
+   "dominio": "GACHA",
+   "sub": "Box",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Event",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Evento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Dop",
+   "peso": 66,
+   "dominio": "EVENTO",
+   "sub": "Coop/Raid (Dop)",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Sound",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "Som",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Bgm",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "BGM",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "BGM",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "BGM",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Voice",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "Voz",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Audio",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "Audio",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Sound",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "Som",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Cue",
+   "peso": 66,
+   "dominio": "AUDIO",
+   "sub": "Cue",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Render",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Render",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Filter",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Filtro",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "PostEffect",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Pos-efeito",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Shader",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Shader",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Camera",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Camera",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Vfx",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "VFX",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "VFX",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "VFX",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Effect",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Efeito visual",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Production",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Producao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Motion",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Motion",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Animation",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Animacao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Unico",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Unico",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Material",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Material",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Localize",
+   "peso": 66,
+   "dominio": "L10N",
+   "sub": "Localizacao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Language",
+   "peso": 66,
+   "dominio": "L10N",
+   "sub": "Idioma",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Locale",
+   "peso": 66,
+   "dominio": "L10N",
+   "sub": "Locale",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Message",
+   "peso": 66,
+   "dominio": "L10N",
+   "sub": "Mensagem",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Ai",
+   "peso": 66,
+   "dominio": "IA",
+   "sub": "IA",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "AI",
+   "peso": 66,
+   "dominio": "IA",
+   "sub": "IA",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Hate",
+   "peso": 66,
+   "dominio": "IA",
+   "sub": "Hate",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Npc",
+   "peso": 66,
+   "dominio": "IA",
+   "sub": "NPC",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Behavior",
+   "peso": 66,
+   "dominio": "IA",
+   "sub": "Comportamento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Firebase",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Firebase",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Adjust",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Adjust",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Google",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Google",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Facebook",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Facebook",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Twitter",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Twitter",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "SNS",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "SNS",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "BNID",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "BNID",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Privacy",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Privacidade",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Consent",
+   "peso": 66,
+   "dominio": "SDK",
+   "sub": "Consentimento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Util",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Util",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Helper",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Helper",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Extension",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Extensao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Singleton",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Singleton",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Debug",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Debug",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Log",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Log",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Json",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "JSON",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Crypto",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Cripto",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Hash",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Hash",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Random",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Random",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Converter",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Conversao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Parser",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Parser",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Timer",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Timer",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Coroutine",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Corrotina",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Define",
+   "peso": 66,
+   "dominio": "UTIL",
+   "sub": "Definicoes",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Asset",
+   "peso": 66,
+   "dominio": "ASSET",
+   "sub": "Asset",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Bundle",
+   "peso": 66,
+   "dominio": "ASSET",
+   "sub": "Bundle",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Holder",
+   "peso": 66,
+   "dominio": "ASSET",
+   "sub": "Holder",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Cache",
+   "peso": 66,
+   "dominio": "ASSET",
+   "sub": "Cache",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Phase",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Fase de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "MoveGround",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Movimento em solo",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Move",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Movimento",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Projectile",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Projetil",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Field",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Campo de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Trigger",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Trigger",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Swipe",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Input de swipe",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "MiscsInput",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Input",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "OverDrive",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Overdrive",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "CourseOfBattle",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Curso da batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Glasstime",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Glasstime",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Hit",
+   "peso": 66,
+   "dominio": "BTL",
+   "sub": "Acerto",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Timeline",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Timeline",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Curve",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Curva",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Gradient",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Gradiente",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Particle",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Particula",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Trail",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Trail",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Aura",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Aura",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Prefab",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Prefab",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Envelop",
+   "peso": 66,
+   "dominio": "GRAF",
+   "sub": "Envelop map",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "HeaderOther",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "Header de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_prefix",
+   "valor": "Footer",
+   "peso": 66,
+   "dominio": "UI",
+   "sub": "Footer de UI",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^[a-z0-9_]+$",
+   "peso": 95,
+   "dominio": "DADOS",
+   "sub": "Tabela master",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^[a-z0-9_]+\\.(Data|Table)$",
+   "peso": 95,
+   "dominio": "DADOS",
+   "sub": "Tabela master",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^[a-z0-9_]+_master$",
+   "peso": 95,
+   "dominio": "DADOS",
+   "sub": "Tabela master",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^[a-z0-9_]+_table$",
+   "peso": 95,
+   "dominio": "DADOS",
+   "sub": "Tabela master",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(Se|SE)(Data|Type|Id|ID|List|Info|Manager|Player|Volume|Cue|Bank|Category)$",
+   "peso": 70,
+   "dominio": "AUDIO",
+   "sub": "SE",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(PlaySe|StopSe|SeVolume|SoundPlayer|SoundManager)$",
+   "peso": 70,
+   "dominio": "AUDIO",
+   "sub": "SE",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(Camera|CameraBase|CameraController)$",
+   "peso": 70,
+   "dominio": "GRAF",
+   "sub": "Camera",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(Action|ActionBase)$",
+   "peso": 55,
+   "dominio": "BTL",
+   "sub": "Acao de batalha",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(Generator)$",
+   "peso": 60,
+   "dominio": "GRAF",
+   "sub": "Gerador",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^(I?[A-Z][A-Za-z0-9]*Condition)$",
+   "peso": 60,
+   "dominio": "BTL",
+   "sub": "Condicao",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^(S[A-Z][A-Za-z0-9]*)$",
+   "peso": 40,
+   "dominio": "DADOS",
+   "sub": "Struct serializada",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "^Cri(Atom|Ware|Mana)",
+   "peso": 90,
+   "dominio": "AUDIO",
+   "sub": "CriWare",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(SoundPlayer|BgmPlayer|VoiceManager|SoundCue|SoundController|SoundManager|SoundData|VoicePlayer)$",
+   "peso": 72,
+   "dominio": "AUDIO",
+   "sub": "Componente de audio",
+   "nota": ""
+  },
+  {
+   "tipo": "name_re",
+   "valor": "(Movie|Spine|Animation)$",
+   "peso": 60,
+   "dominio": "GRAF",
+   "sub": "Animacao/video",
+   "nota": ""
+  }
+ ],
+ "overrides": [
+  {
+   "nome": "ClientRequest",
+   "dominio": "REDE",
+   "sub": "RPC",
+   "nota": "Central de RPC do cliente (809 metodos de request)"
+  },
+  {
+   "nome": "ClientRequest.ICommand",
+   "dominio": "REDE",
+   "sub": "RPC",
+   "nota": "Handle de request"
+  },
+  {
+   "nome": "API",
+   "dominio": "REDE",
+   "sub": "API",
+   "nota": "API estatica do SCREAM (conexao/polling/messages)"
+  },
+  {
+   "nome": "OriginalMasterData",
+   "dominio": "DADOS",
+   "sub": "Agregador",
+   "nota": "Agregador de todas as tabelas master"
+  },
+  {
+   "nome": "MasterDataManager",
+   "dominio": "DADOS",
+   "sub": "Agregador",
+   "nota": "Gerenciador de master data"
+  },
+  {
+   "nome": "DataBaseRoot",
+   "dominio": "DADOS",
+   "sub": "Agregador",
+   "nota": "Raiz de acesso a dados"
+  },
+  {
+   "nome": "BattleManager",
+   "dominio": "BTL",
+   "sub": "Nucleo",
+   "nota": "Maquina de estados da batalha"
+  },
+  {
+   "nome": "TeamManager",
+   "dominio": "BTL",
+   "sub": "Time",
+   "nota": "Gerenciador de time em batalha"
+  },
+  {
+   "nome": "TeamStatus",
+   "dominio": "BTL",
+   "sub": "Time",
+   "nota": "Status do time em batalha"
+  },
+  {
+   "nome": "SequenceManager",
+   "dominio": "BTL",
+   "sub": "Netcode",
+   "nota": "Sequenciador de fases/inputs sincronizado"
+  },
+  {
+   "nome": "PeerNetworkManager",
+   "dominio": "PVP",
+   "sub": "P2P",
+   "nota": "Conexao P2P, matching e mensagens"
+  },
+  {
+   "nome": "SceneRoot",
+   "dominio": "CENA",
+   "sub": "Navegacao",
+   "nota": "Raiz de navegacao de cenas"
+  },
+  {
+   "nome": "SceneBase",
+   "dominio": "CENA",
+   "sub": "Base",
+   "nota": "Classe base de todas as telas"
+  },
+  {
+   "nome": "DialogBase",
+   "dominio": "UI",
+   "sub": "Dialogo",
+   "nota": "Base de dialogos"
+  },
+  {
+   "nome": "IconBase",
+   "dominio": "UI",
+   "sub": "Icone",
+   "nota": "Base de icones de lista"
+  },
+  {
+   "nome": "HolderBase",
+   "dominio": "ASSET",
+   "sub": "Holder",
+   "nota": "Base de holders de asset"
+  },
+  {
+   "nome": "LocalSave",
+   "dominio": "SAVE",
+   "sub": "Save local",
+   "nota": "Persistencia local criptografada"
+  },
+  {
+   "nome": "LocalSaveData",
+   "dominio": "SAVE",
+   "sub": "Save local",
+   "nota": "Dados salvos localmente"
+  },
+  {
+   "nome": "UserData",
+   "dominio": "SAVE",
+   "sub": "Usuario",
+   "nota": "Dados do usuario (gacha, party, missoes)"
+  },
+  {
+   "nome": "GvGFunction",
+   "dominio": "PVP",
+   "sub": "GvG",
+   "nota": "Regras da guerra de guilda"
+  },
+  {
+   "nome": "CargoFunction",
+   "dominio": "PVP",
+   "sub": "Guilda",
+   "nota": "Regras da guilda (Cargo)"
+  },
+  {
+   "nome": "GvGProgressManager",
+   "dominio": "PVP",
+   "sub": "GvG",
+   "nota": "Progresso do GvG"
+  },
+  {
+   "nome": "ReplayChannelFunction",
+   "dominio": "PVP",
+   "sub": "Replay",
+   "nota": "Canal de replays de partidas"
+  },
+  {
+   "nome": "StoryFunction",
+   "dominio": "HIST",
+   "sub": "Historia",
+   "nota": "Regras de historia/stanima"
+  },
+  {
+   "nome": "CharacterMasterProxy",
+   "dominio": "CHAR",
+   "sub": "Proxy",
+   "nota": "Proxy de personagem para batalha"
+  },
+  {
+   "nome": "SupportCardFunction",
+   "dominio": "CHAR",
+   "sub": "Support card",
+   "nota": "Regras de support card"
+  },
+  {
+   "nome": "PlentyFunction",
+   "dominio": "CHAR",
+   "sub": "Aprimoramento",
+   "nota": "Regras de aprimoramento (Plenty)"
+  },
+  {
+   "nome": "TrendFunction",
+   "dominio": "CHAR",
+   "sub": "Trend",
+   "nota": "Party trend/copia"
+  },
+  {
+   "nome": "BaggageFunction",
+   "dominio": "GACHA",
+   "sub": "Box gacha",
+   "nota": "Box gacha de evento"
+  },
+  {
+   "nome": "InvasionFunction",
+   "dominio": "EVENTO",
+   "sub": "Invasao",
+   "nota": "Modo invasao"
+  },
+  {
+   "nome": "TotalBattleFunction",
+   "dominio": "EVENTO",
+   "sub": "Total battle",
+   "nota": "Modo total battle"
+  },
+  {
+   "nome": "DopFunction",
+   "dominio": "EVENTO",
+   "sub": "Coop",
+   "nota": "Matching/regras do coop (Dop)"
+  },
+  {
+   "nome": "UnicoEngine",
+   "dominio": "GRAF",
+   "sub": "Producao",
+   "nota": "Motor de animacao/efeitos Unico"
+  },
+  {
+   "nome": "AdvEngine",
+   "dominio": "HIST",
+   "sub": "ADV",
+   "nota": "Motor de visual novel Utage"
+  },
+  {
+   "nome": "BattleSystemParam",
+   "dominio": "BTL",
+   "sub": "Parametros",
+   "nota": "Parametros globais de batalha"
+  },
+  {
+   "nome": "MasterSaveBase",
+   "dominio": "DADOS",
+   "sub": "Base",
+   "nota": "Base das tabelas master"
+  },
+  {
+   "nome": "SaveBase",
+   "dominio": "SAVE",
+   "sub": "Base",
+   "nota": "Base de save"
+  },
+  {
+   "nome": "BattleRecordData",
+   "dominio": "BTL",
+   "sub": "Registro",
+   "nota": "Registro de batalha"
+  },
+  {
+   "nome": "BattleRecorder",
+   "dominio": "BTL",
+   "sub": "Registro",
+   "nota": "Gravador de batalha"
+  },
+  {
+   "nome": "TactBattleHudController",
+   "dominio": "TACT",
+   "sub": "HUD",
+   "nota": "HUD da batalha tatica"
+  },
+  {
+   "nome": "TactTurnManager",
+   "dominio": "TACT",
+   "sub": "Nucleo",
+   "nota": "Turnos da batalha tatica"
+  },
+  {
+   "nome": "TactProductionManager",
+   "dominio": "TACT",
+   "sub": "Producao",
+   "nota": "Producao da batalha tatica"
+  },
+  {
+   "nome": "GachaProductionManager",
+   "dominio": "GACHA",
+   "sub": "Producao",
+   "nota": "Producao do gacha"
+  },
+  {
+   "nome": "HudManager",
+   "dominio": "UI",
+   "sub": "HUD",
+   "nota": "HUD da batalha"
+  },
+  {
+   "nome": "LocalizeKey",
+   "dominio": "L10N",
+   "sub": "Chaves",
+   "nota": "Chaves de texto (3183 metodos)"
+  },
+  {
+   "nome": "LocalizeString",
+   "dominio": "L10N",
+   "sub": "Texto",
+   "nota": "Texto localizado"
+  },
+  {
+   "nome": "LanguageMasterData",
+   "dominio": "L10N",
+   "sub": "Tabela",
+   "nota": "Master de idioma/textos"
+  },
+  {
+   "nome": "SplitLocalizeBaseData",
+   "dominio": "L10N",
+   "sub": "Base",
+   "nota": "Base de categoria de localizacao"
+  },
+  {
+   "nome": "GeneralRoot",
+   "dominio": "CENA",
+   "sub": "Raiz",
+   "nota": "Raiz geral de UI/cena"
+  },
+  {
+   "nome": "Footer",
+   "dominio": "UI",
+   "sub": "Rodape/navegacao",
+   "nota": "Barra inferior de navegacao do menu"
+  },
+  {
+   "nome": "Header",
+   "dominio": "UI",
+   "sub": "Cabecalho",
+   "nota": "Barra superior de navegacao"
+  },
+  {
+   "nome": "GrobalMenu",
+   "dominio": "UI",
+   "sub": "Menu",
+   "nota": "Menu global (typo de Global)"
+  },
+  {
+   "nome": "IconScrollList",
+   "dominio": "UI",
+   "sub": "Lista",
+   "nota": "Lista de icones com scroll"
+  },
+  {
+   "nome": "TextMeshProUGUIExpansion",
+   "dominio": "UI",
+   "sub": "Texto",
+   "nota": "Extensao de TextMeshPro"
+  },
+  {
+   "nome": "AnnounceTextComponent",
+   "dominio": "UI",
+   "sub": "Texto",
+   "nota": "Texto de anuncio"
+  },
+  {
+   "nome": "ExtraTouchInputModule",
+   "dominio": "UI",
+   "sub": "Input",
+   "nota": "Modulo de input touch"
+  },
+  {
+   "nome": "ExtraTouchExecuteEvent",
+   "dominio": "UI",
+   "sub": "Input",
+   "nota": "Executa eventos de touch"
+  },
+  {
+   "nome": "NetworkConfig",
+   "dominio": "REDE",
+   "sub": "Configuracao",
+   "nota": "Configuracao de hosts/portas"
+  },
+  {
+   "nome": "TimeFunction",
+   "dominio": "UTIL",
+   "sub": "Tempo",
+   "nota": "Utilidades de tempo"
+  },
+  {
+   "nome": "Debug",
+   "dominio": "UTIL",
+   "sub": "Debug",
+   "nota": "Menu/console de debug"
+  },
+  {
+   "nome": "LogViewer",
+   "dominio": "UTIL",
+   "sub": "Debug",
+   "nota": "Visualizador de log"
+  },
+  {
+   "nome": "AutoTeamingFunction",
+   "dominio": "CHAR",
+   "sub": "Auto team",
+   "nota": "Formacao automatica de time"
+  },
+  {
+   "nome": "SortieDataFunction",
+   "dominio": "BTL",
+   "sub": "Sortie",
+   "nota": "Dados de sortie (entrada em batalha)"
+  },
+  {
+   "nome": "OriginalMasterCharacter",
+   "dominio": "DADOS",
+   "sub": "Master",
+   "nota": "Master de personagem original"
+  },
+  {
+   "nome": "VideoRecorder<T>",
+   "dominio": "GRAF",
+   "sub": "Captura",
+   "nota": "Gravador de video"
+  },
+  {
+   "nome": "MovieRecorderEditorUI",
+   "dominio": "GRAF",
+   "sub": "Captura",
+   "nota": "Gravador de video (editor)"
+  },
+  {
+   "nome": "ImageSequenceRecorderBase<TUnit, T>",
+   "dominio": "GRAF",
+   "sub": "Captura",
+   "nota": "Gravador de sequencia de imagens"
+  },
+  {
+   "nome": "PlayAnotherFormAction",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de troca de forma"
+  },
+  {
+   "nome": "PlayAnotherFormActionEP",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de troca de forma (EP)"
+  },
+  {
+   "nome": "PlayPartnerAction",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de parceiro"
+  },
+  {
+   "nome": "PlayPartnerActionEP",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de parceiro (EP)"
+  },
+  {
+   "nome": "PlayTeammateAction",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de companheiro"
+  },
+  {
+   "nome": "PlayTeammateActionEP",
+   "dominio": "BTL",
+   "sub": "Acao",
+   "nota": "Acao de companheiro (EP)"
+  },
+  {
+   "nome": "GPGSAchievementCore",
+   "dominio": "SDK",
+   "sub": "Google Play",
+   "nota": "Conquistas do Google Play"
+  },
+  {
+   "nome": "CriAtomWrapper",
+   "dominio": "AUDIO",
+   "sub": "CriWare",
+   "nota": "Wrapper do CriWare"
+  },
+  {
+   "nome": "SoundEvent",
+   "dominio": "AUDIO",
+   "sub": "Evento",
+   "nota": "Evento de som"
+  },
+  {
+   "nome": "SoundGroup",
+   "dominio": "AUDIO",
+   "sub": "Grupo",
+   "nota": "Grupo de sons"
+  },
+  {
+   "nome": "SoundData",
+   "dominio": "AUDIO",
+   "sub": "Dados",
+   "nota": "Dados de som"
+  },
+  {
+   "nome": "SoundPlayer",
+   "dominio": "AUDIO",
+   "sub": "Player",
+   "nota": "Player de som"
+  },
+  {
+   "nome": "SoundManager",
+   "dominio": "AUDIO",
+   "sub": "Manager",
+   "nota": "Gerenciador de som"
+  },
+  {
+   "nome": "SoundAudio",
+   "dominio": "AUDIO",
+   "sub": "Audio",
+   "nota": "Fonte de audio"
+  },
+  {
+   "nome": "SoundAudioPlayer",
+   "dominio": "AUDIO",
+   "sub": "Player",
+   "nota": "Player de audio"
+  },
+  {
+   "nome": "iTween",
+   "dominio": "GRAF",
+   "sub": "Tween",
+   "nota": "Biblioteca de tween (utilitario de animacao)"
+  },
+  {
+   "nome": "AssetFileManager",
+   "dominio": "ASSET",
+   "sub": "Assets",
+   "nota": "Gerenciador de arquivos de asset (Utage)"
+  },
+  {
+   "nome": "IAPManager2",
+   "dominio": "GACHA",
+   "sub": "IAP",
+   "nota": "Compras in-app e assinaturas"
+  },
+  {
+   "nome": "PurchaseManager",
+   "dominio": "GACHA",
+   "sub": "IAP",
+   "nota": "Compras in-app"
+  },
+  {
+   "nome": "CharacterBase",
+   "dominio": "BTL",
+   "sub": "Personagem",
+   "nota": "Modelo de personagem em batalha"
+  },
+  {
+   "nome": "UnicoEngine.UpdateMode",
+   "dominio": "GRAF",
+   "sub": "Producao",
+   "nota": "Modo de update da producao"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "GvG",
+   "regex": "GvG|Gvg"
+  },
+  {
+   "tag": "PVP",
+   "regex": "Pvp|PVP|Rating|Online|Matching|Peer|Tournament|Replay|ThreeWins|ThreeWin|Waku|Select6|BattleReplay"
+  },
+  {
+   "tag": "GUILDA",
+   "regex": "Guild|Cargo"
+  },
+  {
+   "tag": "GACHA",
+   "regex": "Gash|Gacha|Roulette|Baggage|Bingo"
+  },
+  {
+   "tag": "LOJA",
+   "regex": "Shop|Dispenser|IAP|Purchase|Product|Exchange|Medal|Stone|Zeni"
+  },
+  {
+   "tag": "MISSAO",
+   "regex": "Mission|Achievement|LoginBonus|DailyStamp|Tutorial"
+  },
+  {
+   "tag": "HISTORIA",
+   "regex": "Story|Adv|Scenario|Episode|Chapter"
+  },
+  {
+   "tag": "BATALHA",
+   "regex": "Battle|Btl|Arts|Damage|Ability|Combo|Crampe|Ailment|RisingRush"
+  },
+  {
+   "tag": "TATICA",
+   "regex": "Tact"
+  },
+  {
+   "tag": "PERSONAGEM",
+   "regex": "Character|Chara|Equip|Party|Deck|Unit|Support|Plenty|Trend|Soul|Form|Powerup"
+  },
+  {
+   "tag": "EVENTO",
+   "regex": "Invasion|Tower|Total|Dispatch|Align|Raid|Coop|Dop|Super|Middle|Anniversary|Bingo|Box"
+  },
+  {
+   "tag": "AUDIO",
+   "regex": "Sound|Bgm|BGM|Voice|Audio|Se[0-9]|Cri"
+  },
+  {
+   "tag": "GRAFICO",
+   "regex": "Render|Filter|PostEffect|Shader|Camera|Vfx|VFX|Effect|Production|Unico|Material"
+  },
+  {
+   "tag": "LOCALIZACAO",
+   "regex": "Localize|Language|Locale|SplitLocalize|Message"
+  },
+  {
+   "tag": "UI",
+   "regex": "UI|Dialog|Popup|Window|Panel|View|Button|Icon|Hud|HUD|Canvas|Screen|Panel|List|Tab|Node"
+  },
+  {
+   "tag": "REDE",
+   "regex": "Request|Response|Api|API|Protocol|Socket|Packet|Peer|Network|Server|ClientRequest|Login|Takeover"
+  },
+  {
+   "tag": "IA",
+   "regex": "Ai|AI|Hate|Npc|Behavior"
+  },
+  {
+   "tag": "SDK",
+   "regex": "Firebase|Adjust|Google|Facebook|Twitter|SNS|BNID|Purchase|Analytics|Consent|Privacy"
+  },
+  {
+   "tag": "ASSET",
+   "regex": "Asset|Bundle|Holder|Downloader|Cache"
+  }
+ ],
+ "canon": {
+  "UI": [
+   [
+    "Dialog|Popup|Modal|Window",
+    "Dialogos e popups"
+   ],
+   [
+    "Hud|HUD",
+    "HUD de batalha"
+   ],
+   [
+    "Icon|Item|Node|Cell|Tile|Badge|Plate|Gauge|Header|Footer|Banner|Tab",
+    "Icones, listas e itens"
+   ],
+   [
+    "List|Scroll|Grid|Menu|Select|Sort",
+    "Listas e menus"
+   ],
+   [
+    "Button|Toggle|Slider|Input|Dropdown|Checkbox|Flick",
+    "Botoes e controles"
+   ],
+   [
+    "Text|Label|Number|Count|Timer",
+    "Textos e numeros"
+   ],
+   [
+    "View|Panel|Frame|Screen|Canvas|Component|Object|Group|Root|Holder",
+    "Views e paineis"
+   ],
+   [
+    "Animation|Tween|Transition|Effect|Fade|Particle",
+    "Animacao e transicao"
+   ],
+   [
+    ".",
+    "Widgets diversos"
+   ]
+  ],
+  "CENA": [
+   [
+    "Controller|Control",
+    "Controladores de cena"
+   ],
+   [
+    "Flow",
+    "Fluxos de tela"
+   ],
+   [
+    "Root|Navigation|Menu",
+    "Navegacao e raiz"
+   ],
+   [
+    "Loader|Download|Loading",
+    "Carregamento"
+   ],
+   [
+    "SceneBase|Scene|Window|Top",
+    "Cenas"
+   ],
+   [
+    "Editor|List|Select",
+    "Telas e janelas"
+   ],
+   [
+    ".",
+    "Objetos e suporte de cena"
+   ]
+  ],
+  "BTL": [
+   [
+    "^BattleManager|Flow_|Tutorial",
+    "Fluxos e tutorial"
+   ],
+   [
+    "Sequence|Sync|Peer|Netcode|Network",
+    "Sincronizacao/netcode"
+   ],
+   [
+    "Recorder|BattleRecord|Replay",
+    "Registro e replay"
+   ],
+   [
+    "Team|Status|Gauge",
+    "Time e status"
+   ],
+   [
+    "Ability|Arts|Condition|Damage|Ailment|Target|Attack|Hit|Combo|Crampe|Dead|Buff|Debuff|Effect",
+    "Habilidades, arts e dano"
+   ],
+   [
+    "Character|Move|Field|Projectile|Chara|Action|Camera",
+    "Personagem, movimento e camera"
+   ],
+   [
+    ".",
+    "Sistemas de batalha"
+   ]
+  ],
+  "TACT": [
+   [
+    "Progress",
+    "Simulacao e progresso"
+   ],
+   [
+    "Replay",
+    "Replay"
+   ],
+   [
+    "Result",
+    "Resultado"
+   ],
+   [
+    "Ranking|Season",
+    "Ranking"
+   ],
+   [
+    "UI|View|Hud|Dialog",
+    "HUD, dialogos e ranking"
+   ],
+   [
+    "Map|Node|Cell|Party|Deck|Character|Select",
+    "Mapa, nos e party"
+   ],
+   [
+    ".",
+    "Sistemas da batalha tatica"
+   ]
+  ],
+  "PVP": [
+   [
+    "GvG",
+    "GvG (guerra de guilda)"
+   ],
+   [
+    "Cargo|Guild",
+    "Guilda (Cargo)"
+   ],
+   [
+    "Peer|Matching|Network|Sync|Connection",
+    "Matching e P2P"
+   ],
+   [
+    "Rating|Season|League|Waku",
+    "Rating e temporadas"
+   ],
+   [
+    "Replay",
+    "Replay e canal"
+   ],
+   [
+    "Tournament|Online",
+    "Torneio e online"
+   ],
+   [
+    "Friend",
+    "Amistoso"
+   ],
+   [
+    ".",
+    "Funcoes e regras PvP"
+   ]
+  ],
+  "REDE": [
+   [
+    "Request",
+    "Requisicoes (DTO)"
+   ],
+   [
+    "Response",
+    "Respostas (DTO)"
+   ],
+   [
+    "Api|API|ClientRequest|Protocol|Socket|Packet|Message|Scream",
+    "API e protocolo"
+   ],
+   [
+    "Login|Auth|Takeover|Session|Hello",
+    "Sessao e login"
+   ],
+   [
+    ".",
+    "DTOs e tipos de protocolo"
+   ]
+  ],
+  "DADOS": [
+   [
+    "_master|_table",
+    "Tabelas master"
+   ],
+   [
+    "Proxy",
+    "Proxies de dados"
+   ],
+   [
+    "Manager|Root|DataBase|OriginalMaster",
+    "Agregadores"
+   ],
+   [
+    "\\.Data|\\.Table|Group|Info|Param",
+    "Estruturas de dados"
+   ],
+   [
+    "Sprite|GeneralData",
+    "Assets de sprite e dados gerais"
+   ],
+   [
+    ".",
+    "Dados e configuracoes"
+   ]
+  ],
+  "SAVE": [
+   [
+    "LocalSave",
+    "Save local"
+   ],
+   [
+    "UserData",
+    "UserData (servidor/local)"
+   ],
+   [
+    "Takeover|Account|Migration",
+    "Conta e takeover"
+   ],
+   [
+    ".",
+    "Persistencia diversos"
+   ]
+  ],
+  "CHAR": [
+   [
+    "Equip",
+    "Equipamento"
+   ],
+   [
+    "Party|Deck|Team",
+    "Party e deck"
+   ],
+   [
+    "Support",
+    "Support card"
+   ],
+   [
+    "Plenty",
+    "Aprimoramento (Plenty)"
+   ],
+   [
+    "Trend",
+    "Trend (party de outro jogador)"
+   ],
+   [
+    "Character|Chara|Unit|Icon|Model|Form|Soul|Powerup",
+    "Personagem"
+   ],
+   [
+    ".",
+    "Personagem e equip diversos"
+   ]
+  ],
+  "GACHA": [
+   [
+    "Gasha|Gacha|Roulette|Bingo|Baggage|Box",
+    "Gacha e sorteios"
+   ],
+   [
+    "IAP|Purchase|SubScription",
+    "Compras (IAP)"
+   ],
+   [
+    "Shop|Dispenser|Exchange|Medal|Stone|Product|Vip|Premium",
+    "Loja e trocas"
+   ],
+   [
+    ".",
+    "Gacha e loja diversos"
+   ]
+  ],
+  "MISSAO": [
+   [
+    "MissionPlan",
+    "Plano de missao (passe)"
+   ],
+   [
+    "Mission",
+    "Missoes"
+   ],
+   [
+    "Daily|LoginBonus|Stamp",
+    "Diarias e login bonus"
+   ],
+   [
+    "Achievement",
+    "Conquistas"
+   ],
+   [
+    "Tutorial",
+    "Tutorial"
+   ],
+   [
+    "Ranking|Season|Score",
+    "Ranking"
+   ],
+   [
+    ".",
+    "Missoes diversos"
+   ]
+  ],
+  "HIST": [
+   [
+    "Adv|Utage",
+    "Motor ADV (Utage)"
+   ],
+   [
+    "Story|Episode|Chapter|Scenario",
+    "Historia e episodios"
+   ],
+   [
+    ".",
+    "Historia diversos"
+   ]
+  ],
+  "EVENTO": [
+   [
+    "Invasion",
+    "Invasao"
+   ],
+   [
+    "Tower",
+    "Torre"
+   ],
+   [
+    "TotalBattle|Total",
+    "Total battle"
+   ],
+   [
+    "Dispatch",
+    "Dispatch"
+   ],
+   [
+    "Align",
+    "AR (Align)"
+   ],
+   [
+    "Raid",
+    "Raid"
+   ],
+   [
+    "Dop|Coop",
+    "Coop (Dop)"
+   ],
+   [
+    "Event|Rush|Middle|Super|Anniversary|GCL",
+    "Eventos gerais"
+   ],
+   [
+    ".",
+    "Eventos diversos"
+   ]
+  ],
+  "AUDIO": [
+   [
+    "Cri",
+    "CriWare"
+   ],
+   [
+    "Voice",
+    "Vozes"
+   ],
+   [
+    "Bgm|BGM",
+    "BGM"
+   ],
+   [
+    ".",
+    "Audio diversos"
+   ]
+  ],
+  "GRAF": [
+   [
+    "Render|Filter|Volume|PostEffect|Shader|Camera",
+    "Render, camera e pos-processamento"
+   ],
+   [
+    "Unico|KeyImpl",
+    "Unico (producao)"
+   ],
+   [
+    "Particle|Trail|Aura|Effect|Vfx|VFX",
+    "VFX e efeitos"
+   ],
+   [
+    "Animation|Animator|Timeline|Curve|Prefab|Motion|Movie|Tween",
+    "Animacao e prefabs"
+   ],
+   [
+    ".",
+    "Producao e captura"
+   ]
+  ],
+  "L10N": [
+   [
+    "LocalizeKey",
+    "Chaves de texto"
+   ],
+   [
+    "SplitLocalize|TRAD|LocalizeSprite",
+    "Categorias e traducao"
+   ],
+   [
+    "Language|Locale",
+    "Idioma"
+   ],
+   [
+    ".",
+    "Localizacao diversos"
+   ]
+  ],
+  "IA": [
+   [
+    "BehaviorDesigner",
+    "Behavior trees"
+   ],
+   [
+    ".",
+    "IA de batalha"
+   ]
+  ],
+  "SDK": [
+   [
+    "Firebase",
+    "Firebase"
+   ],
+   [
+    "Adjust",
+    "Adjust"
+   ],
+   [
+    "Google",
+    "Google Play"
+   ],
+   [
+    "Facebook|Twitter|SNS|BNID",
+    "Social (Facebook/Twitter/BNID)"
+   ],
+   [
+    "Purchase|Apple",
+    "Compras e login de loja"
+   ],
+   [
+    ".",
+    "Plataforma diversos"
+   ]
+  ],
+  "UTIL": [
+   [
+    "Singleton|Manager",
+    "Managers e singletons"
+   ],
+   [
+    "Json|Serialize|Parser",
+    "Serializacao"
+   ],
+   [
+    "Debug|Log",
+    "Debug e log"
+   ],
+   [
+    "Util|Helper|Extension|Tween|Ease",
+    "Utilitarios e extensoes"
+   ],
+   [
+    ".",
+    "Infra diversos"
+   ]
+  ],
+  "ASSET": [
+   [
+    "Holder",
+    "Holders de asset"
+   ],
+   [
+    "Bundle|Download",
+    "AssetBundles e download"
+   ],
+   [
+    ".",
+    "Assets diversos"
+   ]
+  ],
+  "EXT": [
+   [
+    ".",
+    "Bibliotecas externas"
+   ]
+  ],
+  "OUTRO": [
+   [
+    ".",
+    "Nao classificado"
+   ]
+  ]
+ },
+ "evidencia": {
+  "BTL": [
+   "BattleManager",
+   "TeamStatus",
+   "CharacterBase",
+   "Ability",
+   "Arts",
+   "Damage",
+   "Ailment",
+   "Combo",
+   "Projectile",
+   "Battle",
+   "CharaStatus",
+   "Dead",
+   "Attack",
+   "Hit",
+   "Guard",
+   "Vanish",
+   "Dash",
+   "Energy",
+   "Team",
+   "Phase"
+  ],
+  "GRAF": [
+   "Camera",
+   "ParticleSystem",
+   "Renderer",
+   "Material",
+   "Shader",
+   "Animator",
+   "Trail",
+   "Prefab",
+   "Volume",
+   "Light",
+   "Mesh",
+   "AnimationCurve",
+   "Unico"
+  ],
+  "UI": [
+   "Button",
+   "Text",
+   "Image",
+   "ScrollRect",
+   "CanvasGroup",
+   "RectTransform",
+   "Dialog",
+   "Toggle",
+   "Slider",
+   "LayoutGroup",
+   "Canvas"
+  ],
+  "TACT": [
+   "Tact",
+   "Progress",
+   "Cell"
+  ],
+  "REDE": [
+   "Request",
+   "Response",
+   "Socket",
+   "Message"
+  ],
+  "PVP": [
+   "Peer",
+   "Matching",
+   "Replay",
+   "GvG",
+   "Rating",
+   "Online"
+  ],
+  "AUDIO": [
+   "SoundManager",
+   "CriAtomSource",
+   "AudioSource",
+   "Voice"
+  ],
+  "IA": [
+   "BehaviorDesigner",
+   "SharedVariable"
+  ],
+  "CHAR": [
+   "CharacterMasterProxy",
+   "Equip",
+   "Party",
+   "Support"
+  ],
+  "DADOS": [
+   "Master",
+   "Table"
+  ],
+  "SAVE": [
+   "SaveBase",
+   "UserData",
+   "LocalSave"
+  ],
+  "CENA": [
+   "SceneBase",
+   "SceneRoot"
+  ],
+  "GACHA": [
+   "Gasha",
+   "Gacha",
+   "Shop",
+   "Dispenser"
+  ],
+  "HIST": [
+   "AdvEngine",
+   "Scenario",
+   "Story"
+  ]
+ },
+ "feature_prefix": [
+  [
+   "MissionPlan",
+   "MISSAO"
+  ],
+  [
+   "Mission",
+   "MISSAO"
+  ],
+  [
+   "DailyStamp",
+   "MISSAO"
+  ],
+  [
+   "Tutorial",
+   "MISSAO"
+  ],
+  [
+   "Ranking",
+   "MISSAO"
+  ],
+  [
+   "Achievement",
+   "MISSAO"
+  ],
+  [
+   "LoginBonus",
+   "MISSAO"
+  ],
+  [
+   "GvG",
+   "PVP"
+  ],
+  [
+   "Cargo",
+   "PVP"
+  ],
+  [
+   "Replay",
+   "PVP"
+  ],
+  [
+   "Online",
+   "PVP"
+  ],
+  [
+   "Pvp",
+   "PVP"
+  ],
+  [
+   "Friend",
+   "PVP"
+  ],
+  [
+   "Invite",
+   "PVP"
+  ],
+  [
+   "Tournament",
+   "PVP"
+  ],
+  [
+   "Matching",
+   "PVP"
+  ],
+  [
+   "Story",
+   "HIST"
+  ],
+  [
+   "Adv",
+   "HIST"
+  ],
+  [
+   "Qr",
+   "HIST"
+  ],
+  [
+   "QRCode",
+   "HIST"
+  ],
+  [
+   "Invasion",
+   "EVENTO"
+  ],
+  [
+   "Tower",
+   "EVENTO"
+  ],
+  [
+   "TotalBattle",
+   "EVENTO"
+  ],
+  [
+   "Dispatch",
+   "EVENTO"
+  ],
+  [
+   "Align",
+   "EVENTO"
+  ],
+  [
+   "Raid",
+   "EVENTO"
+  ],
+  [
+   "Dop",
+   "EVENTO"
+  ],
+  [
+   "Rush",
+   "EVENTO"
+  ],
+  [
+   "Event",
+   "EVENTO"
+  ],
+  [
+   "Baggage",
+   "GACHA"
+  ],
+  [
+   "Bingo",
+   "GACHA"
+  ],
+  [
+   "Roulette",
+   "GACHA"
+  ],
+  [
+   "Dispenser",
+   "GACHA"
+  ],
+  [
+   "Gasha",
+   "GACHA"
+  ],
+  [
+   "Gacha",
+   "GACHA"
+  ],
+  [
+   "Shop",
+   "GACHA"
+  ],
+  [
+   "Exchange",
+   "GACHA"
+  ],
+  [
+   "Plenty",
+   "CHAR"
+  ],
+  [
+   "Trend",
+   "CHAR"
+  ],
+  [
+   "SupportCard",
+   "CHAR"
+  ],
+  [
+   "Equip",
+   "CHAR"
+  ],
+  [
+   "Party",
+   "CHAR"
+  ],
+  [
+   "Character",
+   "CHAR"
+  ],
+  [
+   "MultiZPower",
+   "CHAR"
+  ],
+  [
+   "Search",
+   "CHAR"
+  ],
+  [
+   "Bgm",
+   "AUDIO"
+  ],
+  [
+   "Sound",
+   "AUDIO"
+  ],
+  [
+   "Voice",
+   "AUDIO"
+  ],
+  [
+   "Localize",
+   "L10N"
+  ],
+  [
+   "Language",
+   "L10N"
+  ]
+ ]
+}
